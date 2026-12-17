@@ -832,7 +832,7 @@ const OE_ACTIONS = {
   },
   guardianView: function (roll, pin) {
     const s = findStudent_(roll);
-    if (!s || s.pin !== pin) throw new Error('রোল বা PIN ভুল।');
+    if (!s || !verifyPin_(s, pin)) throw new Error('রোল বা PIN ভুল।');
     const copy = cleanStudent_(s);
     return { student: copy, results: OE_ACTIONS.getMyResults(s.roll, 'tk_' + s.roll + pin) };
   }
@@ -845,3 +845,79 @@ function getSite() {
   site.requireProfile = !!config_('OE_REQUIRE_PROFILE', false);
   return site;
 }
+
+function runAction_(name, args) {
+  const action = OE_ACTIONS[name];
+  if (!action) throw new Error('Unknown action: ' + name);
+  return action.apply(null, args);
+}
+function boot() { return runAction_('boot', arguments); }
+function ping() { return runAction_('ping', arguments); }
+function hasPassword() { return runAction_('hasPassword', arguments); }
+function setPassword() { return runAction_('setPassword', arguments); }
+function teacherLogin() { return runAction_('teacherLogin', arguments); }
+function changePassword() { return runAction_('changePassword', arguments); }
+function saveSite() { return runAction_('saveSite', arguments); }
+function savePhoto() { return runAction_('savePhoto', arguments); }
+function fastSiteFile() { return runAction_('fastSiteFile', arguments); }
+function saveNotices() { return runAction_('saveNotices', arguments); }
+function listOpenExams() { return runAction_('listOpenExams', arguments); }
+function getExam() { return runAction_('getExam', arguments); }
+function saveExam() { return runAction_('saveExam', arguments); }
+function setExamOpen() { return runAction_('setExamOpen', arguments); }
+function deleteExam() { return runAction_('deleteExam', arguments); }
+function submitExam() { return runAction_('submitExam', arguments); }
+function getMyResults() { return runAction_('getMyResults', arguments); }
+function getMyReview() { return runAction_('getMyReview', arguments); }
+function checkStudent() { return runAction_('checkStudent', arguments); }
+function saveProfile() { return runAction_('saveProfile', arguments); }
+function loadProfile() { return runAction_('loadProfile', arguments); }
+function deleteStudent() { return runAction_('deleteStudent', arguments); }
+function approveStudents() { return runAction_('approveStudents', arguments); }
+function setBlocked() { return runAction_('setBlocked', arguments); }
+function setAccess() { return runAction_('setAccess', arguments); }
+function teacherData() { return runAction_('teacherData', arguments); }
+function setMarks() { return runAction_('setMarks', arguments); }
+function setNote() { return runAction_('setNote', arguments); }
+function deleteResult() { return runAction_('deleteResult', arguments); }
+function getMerit() { return runAction_('getMerit', arguments); }
+function sendGuardian() { return runAction_('sendGuardian', arguments); }
+function sendMarkSheets() { return runAction_('sendMarkSheets', arguments); }
+function listPdfs() { return runAction_('listPdfs', arguments); }
+function getPdfQuestions() { return runAction_('getPdfQuestions', arguments); }
+function uploadPdf() { return runAction_('uploadPdf', arguments); }
+function addPdfLink() { return runAction_('addPdfLink', arguments); }
+function setPdfMeta() { return runAction_('setPdfMeta', arguments); }
+function deletePdf() { return runAction_('deletePdf', arguments); }
+function setPdfQuestions() { return runAction_('setPdfQuestions', arguments); }
+function genPdfQuestions() { return runAction_('genPdfQuestions', arguments); }
+function genPdfForStudent() { return runAction_('genPdfForStudent', arguments); }
+function qbCounts() { return runAction_('qbCounts', arguments); }
+function qbList() { return runAction_('qbList', arguments); }
+function qbAdd() { return runAction_('qbAdd', arguments); }
+function qbDelete() { return runAction_('qbDelete', arguments); }
+function qbFromPdf() { return runAction_('qbFromPdf', arguments); }
+function aiMakeQuestions() { return runAction_('aiMakeQuestions', arguments); }
+function qbAI() { return runAction_('qbAI', arguments); }
+function autoExplain() { return runAction_('autoExplain', arguments); }
+function setAIKey() { return runAction_('setAIKey', arguments); }
+function testAI() { return runAction_('testAI', arguments); }
+function askAI() { return runAction_('askAI', arguments); }
+function englishAI() { return runAction_('englishAI', arguments); }
+function memoryAI() { return runAction_('memoryAI', arguments); }
+function studentPdfAI() { return runAction_('studentPdfAI', arguments); }
+function listCourses() { return runAction_('listCourses', arguments); }
+function getCourse() { return runAction_('getCourse', arguments); }
+function saveCourse() { return runAction_('saveCourse', arguments); }
+function deleteCourse() { return runAction_('deleteCourse', arguments); }
+function gbList() { return runAction_('gbList', arguments); }
+function gbQs() { return runAction_('gbQs', arguments); }
+function gbSave() { return runAction_('gbSave', arguments); }
+function gbAddFolder() { return runAction_('gbAddFolder', arguments); }
+function gbAddPart() { return runAction_('gbAddPart', arguments); }
+function gbDelete() { return runAction_('gbDelete', arguments); }
+function gbClearPart() { return runAction_('gbClearPart', arguments); }
+function gbPartAI() { return runAction_('gbPartAI', arguments); }
+function bookToc() { return runAction_('bookToc', arguments); }
+function bookLesson() { return runAction_('bookLesson', arguments); }
+function guardianView() { return runAction_('guardianView', arguments); }
